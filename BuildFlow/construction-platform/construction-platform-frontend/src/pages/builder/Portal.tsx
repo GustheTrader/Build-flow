@@ -18,7 +18,7 @@ export default function Portal() {
   const pending = d.changeOrders.filter((c: any) => c.status === 'pending_client');
   return (
     <div className="min-h-screen bg-gray-50">
-      <header className="border-b border-gray-200 bg-white"><div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 py-4"><div><div className="label-mono">Hi {d.client.name}</div><h1 className="mt-1 text-3xl text-gray-900">{d.job.name}</h1></div><a href={BRAND.website} target="_blank" rel="noreferrer"><img src={BRAND.logoUrl} alt={BRAND.name} className="h-8 w-auto dark:invert" /></a></div></header>
+      <header className="border-b border-gray-200 bg-white"><div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 py-4"><div><div className="label-mono">Hi {d.client.name}</div><h1 className="mt-1 text-3xl text-gray-900">{d.job.name}</h1></div><div className="flex shrink-0 items-center gap-3"><ThemeToggle /><a href={BRAND.website} target="_blank" rel="noreferrer"><img src={BRAND.logoUrl} alt={BRAND.name} className="h-8 w-auto" /></a></div></div></header>
       <main className="mx-auto max-w-4xl space-y-4 px-4 py-6">
         <ErrorText error={error} />
         <div className="grid gap-3 sm:grid-cols-3">
@@ -72,8 +72,7 @@ export default function Portal() {
             ))}
           </Card>
         )}
-      <div className="flex justify-center pt-6"><ThemeToggle /></div>
-      <footer className="pt-3 text-center text-xs text-gray-500">{BRAND.name} · {BRAND.region} · <a className="hover:text-gray-800" href={`tel:${BRAND.phone.replace(/\D/g, '')}`}>{BRAND.phone}</a></footer>
+      <footer className="pt-6 text-center text-xs text-gray-500">{BRAND.name} · {BRAND.region} · <a className="hover:text-gray-800" href={`tel:${BRAND.phone.replace(/\D/g, '')}`}>{BRAND.phone}</a></footer>
       </main>
     </div>
   );

@@ -28,7 +28,7 @@
     --gray-50: 11 26 38;  --gray-100: 24 47 65;  --gray-200: 35 57 74;  --gray-300: 50 74 92;  --gray-400: 100 124 141;
     --gray-500: 139 157 164;  --gray-600: 169 186 195;  --gray-700: 199 210 217;  --gray-800: 224 231 235;  --gray-900: 247 245 240;
     --brand-50: 19 43 61;  --brand-100: 25 54 75;  --brand-200: 38 78 102;  --brand-300: 59 105 133;  --brand-400: 92 136 163;
-    --brand-500: 168 191 205;  --brand-600: 63 112 144;  --brand-700: 184 203 214;  --brand-800: 212 224 232;  --brand-900: 234 241 245;
+    --brand-500: 168 191 205;  --brand-600: 63 112 144;  --brand-700: 50 96 126;  --brand-800: 212 224 232;  --brand-900: 234 241 245;
     --green-50: 12 28 19;    --green-100: 16 40 26;    --green-200: 24 64 40;    --green-300: 36 96 60;    --green-400: 60 140 90;
     --green-500: 84 178 118; --green-600: 110 198 140; --green-700: 140 214 164; --green-800: 168 228 188; --green-900: 206 242 218;
     --red-50: 34 14 13;      --red-100: 48 18 16;      --red-200: 80 28 24;      --red-300: 120 40 34;     --red-400: 170 60 50;
@@ -50,6 +50,9 @@
   @media (max-width: 640px) { h1 { font-size: 2.25rem; } }
   ::selection { background: rgb(var(--brand-500) / 0.35); }
 }
+
+/* brand-700 is a dark button-hover blue in the dark theme; text in that color stays light on navy. */
+.dark .text-blue-700, .dark .hover\:text-blue-700:hover { color: rgb(184 203 214); }
 
 /* Existing pages paint cards with bg-white; in the dark theme that is the dark surface. */
 .dark .bg-white { background-color: rgb(var(--surface)); }
