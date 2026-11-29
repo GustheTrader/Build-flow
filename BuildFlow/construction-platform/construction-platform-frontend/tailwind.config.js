@@ -24,7 +24,7 @@ module.exports = {
 			current: 'currentColor',
 			black: '#000',
 			white: '#fff',
-			// The Whitis theme: every page's gray/blue/status classes follow these variables (src/index.css), light and dark.
+			// The Sierra theme: every page's gray/blue/status classes follow these variables (src/index.css), light and dark.
 			gray: scale('gray', STEPS),
 			blue: scale('brand', STEPS),
 			indigo: scale('brand', STEPS),
@@ -36,9 +36,9 @@ module.exports = {
 			purple: scale('brand', STEPS),
 		},
 		fontFamily: {
-			sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+			sans: ['Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif'],
 			mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
-			serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+			serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
 		},
 		extend: {
 			colors: {
@@ -48,15 +48,15 @@ module.exports = {
 				background: 'hsl(var(--background))',
 				foreground: 'hsl(var(--foreground))',
 				primary: {
-					DEFAULT: '#2B5D3A',
+					DEFAULT: '#102333',
 					foreground: 'hsl(var(--primary-foreground))',
 				},
 				secondary: {
-					DEFAULT: '#4A90E2',
+					DEFAULT: '#264E66',
 					foreground: 'hsl(var(--secondary-foreground))',
 				},
 				accent: {
-					DEFAULT: '#F5A623',
+					DEFAULT: '#A8BFCD',
 					foreground: 'hsl(var(--accent-foreground))',
 				},
 				destructive: {

@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import ThemeToggle from './ThemeToggle';
 import { Link, useLocation } from 'react-router-dom';
-import { Activity, Calculator, CheckSquare, FileText, FolderKanban, LayoutDashboard, HardHat, LogOut, Menu, Moon, Phone, ShoppingCart, Sun, Target, Users, X } from 'lucide-react';
+import { Activity, Calculator, CheckSquare, FileText, FolderKanban, LayoutDashboard, HardHat, LogOut, Menu, Phone, ShoppingCart, Target, Users, X } from 'lucide-react';
 import { auth } from '../lib/api';
 import { BRAND } from '../brand';
 
@@ -30,7 +31,8 @@ export function useTheme() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => (document.documentElement.classList.contains('dark') ? 'dark' : 'light'));
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
-    try { localStorage.setItem('bf-theme', theme); } catch { /* private mode */ }
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0b1a26' : '#f7f5f0');
+    try { localStorage.setItem('sierra-bf-theme', theme); } catch { /* private mode */ }
   }, [theme]);
   return [theme, setTheme] as const;
 }
@@ -38,7 +40,6 @@ export function useTheme() {
 export default function AppShell({ children, onLogout, embedded }: { children: ReactNode; onLogout: () => void; embedded: boolean }) {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
-  const [theme, setTheme] = useTheme();
   useEffect(() => setOpen(false), [pathname]);
   const current = ALL.find((i) => (i.to === '/' ? pathname === '/' : pathname.startsWith(i.to))) ?? ALL[0];
   let n = 0;
@@ -47,7 +48,7 @@ export default function AppShell({ children, onLogout, embedded }: { children: R
     <aside className="flex h-full w-64 flex-col border-r border-gray-200 bg-white">
       <div className="px-5 pb-4 pt-5">
         <div className="flex items-center gap-3">
-          <img src={BRAND.logoUrl} alt={BRAND.name} className="h-9 w-auto dark:invert" />
+          <img src={BRAND.logoUrl} alt={BRAND.name} className="h-9 w-auto" />
         </div>
         <div className="label-mono mt-3">{BRAND.tagline}</div>
       </div>
@@ -93,14 +94,7 @@ export default function AppShell({ children, onLogout, embedded }: { children: R
         <header className="flex h-14 shrink-0 items-center gap-3 border-b border-gray-200 bg-white/80 px-4 backdrop-blur lg:px-8">
           <button type="button" className="text-gray-600 lg:hidden" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
           <div className="label-mono min-w-0 flex-1 truncate">{BRAND.short} <span className="mx-1.5 text-gray-300">/</span> <span className="text-gray-800">{current.label}</span></div>
-          <div className="flex items-center rounded-sm border border-gray-200 p-0.5" role="group" aria-label="Theme">
-            {(['light', 'dark'] as const).map((t) => (
-              <button key={t} type="button" onClick={() => setTheme(t)} aria-pressed={theme === t}
-                className={`inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1 text-xs ${theme === t ? 'bg-gray-900 text-gray-50' : 'text-gray-500 hover:text-gray-900'}`}>
-                {t === 'light' ? <Sun size={13} /> : <Moon size={13} />}{t === 'light' ? 'Light' : 'Dark'}
-              </button>
-            ))}
-          </div>
+          <ThemeToggle />
           {!embedded && (
             <button type="button" onClick={() => { auth.logout(); onLogout(); }} className="inline-flex items-center gap-1.5 rounded-sm px-2 py-1.5 text-xs text-gray-500 hover:text-gray-900"><LogOut size={14} />Sign out</button>
           )}

@@ -1,41 +1,41 @@
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Geist+Mono:wght@400..600&family=Manrope:wght@300..700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /*
- * Whitis Contracting theme for Build-flow. Colors are RGB triplets so Tailwind's opacity modifiers work.
- * brand = Whitis maroon (#6d1f2c) with blush tints; gray = warm neutrals. `.dark` is the default (set on <html>).
+ * Sierra Outdoor Builders theme for Build-flow. Colors are RGB triplets so Tailwind's opacity modifiers work.
+ * brand = Sierra navy (#102333) with lake-blue tints; gray = ivory to slate. Light is the default; `.dark` is navy.
  */
 @layer base {
   :root {
     --radius: 0.375rem;
     --surface: 255 255 255;
-    --gray-50: 247 245 242;  --gray-100: 239 236 232; --gray-200: 226 221 215; --gray-300: 207 200 192; --gray-400: 163 155 147;
-    --gray-500: 122 115 108; --gray-600: 94 88 82;    --gray-700: 71 65 60;     --gray-800: 46 42 39;     --gray-900: 26 23 22;
-    --brand-50: 250 241 243; --brand-100: 243 223 227; --brand-200: 232 195 202; --brand-300: 214 156 167; --brand-400: 186 104 120;
-    --brand-500: 143 42 58;  --brand-600: 109 31 44;   --brand-700: 90 24 36;    --brand-800: 74 20 30;    --brand-900: 51 13 20;
+    --gray-50: 247 245 240;  --gray-100: 239 237 231;  --gray-200: 217 220 217;  --gray-300: 195 201 201;  --gray-400: 139 157 164;
+    --gray-500: 100 112 120;  --gray-600: 77 92 102;  --gray-700: 55 71 82;  --gray-800: 41 58 69;  --gray-900: 32 49 59;
+    --brand-50: 238 243 246;  --brand-100: 224 231 235;  --brand-200: 195 208 216;  --brand-300: 168 191 205;  --brand-400: 93 115 128;
+    --brand-500: 38 78 102;  --brand-600: 16 35 51;  --brand-700: 12 29 46;  --brand-800: 10 24 37;  --brand-900: 6 16 25;
     --green-50: 240 249 243; --green-100: 220 242 228; --green-200: 187 228 201; --green-300: 134 205 159; --green-400: 76 175 113;
     --green-500: 40 145 82;  --green-600: 30 120 67;   --green-700: 24 98 55;    --green-800: 22 78 45;    --green-900: 15 52 30;
     --red-50: 253 242 241;   --red-100: 250 224 221;   --red-200: 244 190 184;   --red-300: 234 142 132;   --red-400: 221 92 80;
     --red-500: 200 58 46;    --red-600: 172 44 34;     --red-700: 140 36 28;     --red-800: 112 30 24;     --red-900: 74 20 16;
     --amber-50: 253 248 236; --amber-100: 250 238 207; --amber-200: 244 221 157; --amber-300: 235 196 98;  --amber-400: 222 168 52;
     --amber-500: 196 136 26; --amber-600: 160 106 18;  --amber-700: 128 82 16;   --amber-800: 100 64 14;   --amber-900: 66 42 10;
-    --grid-line: 26 23 22;
+    --grid-line: 32 49 59;
   }
   .dark {
-    --surface: 19 19 21;
-    --gray-50: 11 11 12;     --gray-100: 24 24 27;     --gray-200: 38 38 43;     --gray-300: 54 54 60;     --gray-400: 104 104 112;
-    --gray-500: 142 142 150; --gray-600: 170 170 177;  --gray-700: 198 198 204;  --gray-800: 222 222 226;  --gray-900: 243 241 236;
-    --brand-50: 36 16 20;    --brand-100: 52 22 28;    --brand-200: 82 32 42;    --brand-300: 122 52 66;   --brand-400: 166 78 94;
-    --brand-500: 201 135 147; --brand-600: 168 64 82;  --brand-700: 214 150 162; --brand-800: 240 211 216; --brand-900: 250 236 239;
+    --surface: 16 35 51;
+    --gray-50: 11 26 38;  --gray-100: 24 47 65;  --gray-200: 35 57 74;  --gray-300: 50 74 92;  --gray-400: 100 124 141;
+    --gray-500: 139 157 164;  --gray-600: 169 186 195;  --gray-700: 199 210 217;  --gray-800: 224 231 235;  --gray-900: 247 245 240;
+    --brand-50: 19 43 61;  --brand-100: 25 54 75;  --brand-200: 38 78 102;  --brand-300: 59 105 133;  --brand-400: 92 136 163;
+    --brand-500: 168 191 205;  --brand-600: 63 112 144;  --brand-700: 50 96 126;  --brand-800: 212 224 232;  --brand-900: 234 241 245;
     --green-50: 12 28 19;    --green-100: 16 40 26;    --green-200: 24 64 40;    --green-300: 36 96 60;    --green-400: 60 140 90;
     --green-500: 84 178 118; --green-600: 110 198 140; --green-700: 140 214 164; --green-800: 168 228 188; --green-900: 206 242 218;
     --red-50: 34 14 13;      --red-100: 48 18 16;      --red-200: 80 28 24;      --red-300: 120 40 34;     --red-400: 170 60 50;
     --red-500: 220 92 80;    --red-600: 236 120 108;   --red-700: 244 150 140;   --red-800: 248 178 170;   --red-900: 252 214 210;
     --amber-50: 32 24 10;    --amber-100: 46 34 12;    --amber-200: 76 56 18;    --amber-300: 116 86 26;   --amber-400: 168 124 36;
     --amber-500: 214 160 52; --amber-600: 230 182 78;  --amber-700: 240 200 108; --amber-800: 246 216 140; --amber-900: 250 234 190;
-    --grid-line: 243 241 236;
+    --grid-line: 247 245 240;
   }
 
   html { color-scheme: light; }
@@ -46,10 +46,13 @@
     background-image: linear-gradient(rgb(var(--grid-line) / 0.035) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--grid-line) / 0.035) 1px, transparent 1px);
     background-size: 32px 32px;
   }
-  h1 { @apply font-serif font-normal tracking-tight; letter-spacing: -0.015em; font-size: 2.6rem; line-height: 1.08; }
-  @media (max-width: 640px) { h1 { font-size: 2rem; } }
+  h1 { @apply font-serif font-normal tracking-tight; letter-spacing: -0.015em; font-size: 2.9rem; line-height: 1.08; }
+  @media (max-width: 640px) { h1 { font-size: 2.25rem; } }
   ::selection { background: rgb(var(--brand-500) / 0.35); }
 }
+
+/* brand-700 is a dark button-hover blue in the dark theme; text in that color stays light on navy. */
+.dark .text-blue-700, .dark .hover\:text-blue-700:hover { color: rgb(184 203 214); }
 
 /* Existing pages paint cards with bg-white; in the dark theme that is the dark surface. */
 .dark .bg-white { background-color: rgb(var(--surface)); }

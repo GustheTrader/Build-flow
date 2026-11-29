@@ -10,7 +10,7 @@ function Shell({ title, sub, children }: { title: string; sub: string; children:
   return (
     <div className="mx-auto flex min-h-[100dvh] w-full max-w-sm flex-col justify-center gap-6 px-5 py-10">
       <div>
-        <img src={BRAND.logoUrl} alt={BRAND.name} className="h-10 w-auto dark:invert" />
+        <img src={BRAND.logoUrl} alt={BRAND.name} className="h-10 w-auto" />
         <div className="label-mono mt-4">Field app</div>
         <h1 className="mt-1 text-gray-900">{title}</h1>
         <p className="mt-2 text-sm text-gray-500">{sub}</p>
