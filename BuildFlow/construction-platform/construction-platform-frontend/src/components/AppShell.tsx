@@ -30,7 +30,7 @@ export function useTheme() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => (document.documentElement.classList.contains('dark') ? 'dark' : 'light'));
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
-    try { localStorage.setItem('bf-theme', theme); } catch { /* private mode */ }
+    try { localStorage.setItem('sierra-bf-theme', theme); } catch { /* private mode */ }
   }, [theme]);
   return [theme, setTheme] as const;
 }
@@ -47,7 +47,7 @@ export default function AppShell({ children, onLogout, embedded }: { children: R
     <aside className="flex h-full w-64 flex-col border-r border-gray-200 bg-white">
       <div className="px-5 pb-4 pt-5">
         <div className="flex items-center gap-3">
-          <img src={BRAND.logoUrl} alt={BRAND.name} className="h-9 w-auto dark:invert" />
+          <img src={BRAND.logoUrl} alt={BRAND.name} className="h-9 w-auto" />
         </div>
         <div className="label-mono mt-3">{BRAND.tagline}</div>
       </div>

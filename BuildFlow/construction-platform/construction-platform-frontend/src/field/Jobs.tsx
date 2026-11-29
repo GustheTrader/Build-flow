@@ -20,7 +20,7 @@ export default function Jobs({ me, onMenu }: { me: string; onMenu: () => void })
   return (
     <div className="mx-auto w-full max-w-xl px-4 pb-10 pt-[calc(1rem+env(safe-area-inset-top))]">
       <header className="flex items-center justify-between gap-3">
-        <img src={BRAND.logoUrl} alt={BRAND.name} className="h-8 w-auto dark:invert" />
+        <img src={BRAND.logoUrl} alt={BRAND.name} className="h-8 w-auto" />
         <button type="button" className="min-h-10 rounded-sm px-3 text-sm text-gray-600 active:bg-gray-100" onClick={onMenu}>{me}</button>
       </header>
       <div className="label-mono mt-8">Your jobs</div>

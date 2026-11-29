@@ -1,6 +1,6 @@
-/* Whitis Field service worker: keeps the app itself on the phone so it opens with no signal.
+/* Sierra Field service worker: keeps the app itself on the phone so it opens with no signal.
  * It never stores API answers (the app keeps its own copy of the last job it saw) or anything signed in. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL = `bf-field-shell-${VERSION}`;
 const ASSETS = `bf-field-assets-${VERSION}`;
 const MEDIA = `bf-field-media-${VERSION}`;

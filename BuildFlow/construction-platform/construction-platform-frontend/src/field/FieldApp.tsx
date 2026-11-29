@@ -9,7 +9,7 @@ import { clearOutbox, flush, useOutbox } from './outbox';
 import { useFieldTheme } from './theme';
 import { Sheet, secondary } from './ui';
 
-/** Whitis Field: the phone app for crews. Served at /field/ and installable to the home screen. */
+/** Sierra Field: the phone app for crews. Served at /field/ and installable to the home screen. */
 export default function FieldApp() {
   const [authed, setAuthed] = useState(() => !!getToken());
   const [menu, setMenu] = useState(false);

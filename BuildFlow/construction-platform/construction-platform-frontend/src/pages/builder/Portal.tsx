@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { mediaUrl, money, portal, shortDate } from '../../lib/builder-api';
 import { btn, btn2, Card, Empty, ErrorText, errMsg, input, Pill } from './ui';
 import { BRAND } from '../../brand';
+import ThemeToggle from '../../components/ThemeToggle';
 
 /** The homeowner's view, from a private link: progress, shared photos/logs, change orders to sign, selections to make. */
 export default function Portal() {
@@ -71,7 +72,8 @@ export default function Portal() {
             ))}
           </Card>
         )}
-      <footer className="pt-6 text-center text-xs text-gray-500">{BRAND.name} · {BRAND.region} · <a className="hover:text-gray-800" href={`tel:${BRAND.phone.replace(/\D/g, '')}`}>{BRAND.phone}</a></footer>
+      <div className="flex justify-center pt-6"><ThemeToggle /></div>
+      <footer className="pt-3 text-center text-xs text-gray-500">{BRAND.name} · {BRAND.region} · <a className="hover:text-gray-800" href={`tel:${BRAND.phone.replace(/\D/g, '')}`}>{BRAND.phone}</a></footer>
       </main>
     </div>
   );

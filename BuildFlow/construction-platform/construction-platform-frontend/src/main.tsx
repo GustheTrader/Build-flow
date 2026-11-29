@@ -1,5 +1,5 @@
-// Dark is the default look; the choice is remembered (components/AppShell.tsx).
-try { if ((localStorage.getItem('bf-theme') ?? 'dark') === 'dark') document.documentElement.classList.add('dark'); } catch { document.documentElement.classList.add('dark'); }
+// Light is the default look; the choice is remembered (components/AppShell.tsx).
+try { document.documentElement.classList.toggle('dark', localStorage.getItem('sierra-bf-theme') === 'dark'); } catch { document.documentElement.classList.remove('dark'); }
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ErrorBoundary } from './components/ErrorBoundary.tsx'

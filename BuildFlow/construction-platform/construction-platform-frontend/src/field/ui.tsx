@@ -34,5 +34,5 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
 }
 
 export const fmtDay = (d?: string) => (d ? new Date(`${d.slice(0, 10)}T00:00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '');
-/** The phone's own date, as YYYY-MM-DD (not UTC: an evening in Kentucky is already tomorrow in UTC). */
+/** The phone's own date, as YYYY-MM-DD (not UTC: an evening in Nevada is already tomorrow in UTC). */
 export const localToday = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };

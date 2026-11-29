@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { BRAND } from '../brand';
 import { auth } from '../lib/api';
+import ThemeToggle from '../components/ThemeToggle';
 
 export default function Login({ onLogin }: { onLogin: () => void }) {
   const [email, setEmail] = useState('');
@@ -29,11 +30,12 @@ export default function Login({ onLogin }: { onLogin: () => void }) {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-600 to-blue-800 px-4">
-      <div className="max-w-md w-full bg-white rounded-lg shadow-2xl p-8">
+    <div className="relative min-h-screen flex items-center justify-center bg-gray-50 px-4">
+      <ThemeToggle className="absolute right-4 top-4" />
+      <div className="max-w-md w-full bg-white border border-gray-200 rounded-lg shadow-lg p-8">
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center mb-4">
-            <img src={BRAND.logoUrl} alt={BRAND.name} className="h-12 w-auto dark:invert" />
+            <img src={BRAND.logoUrl} alt={BRAND.name} className="h-12 w-auto" />
           </div>
           <h1 className="text-3xl text-gray-900">{BRAND.product}</h1>
           <p className="text-gray-600 mt-2">AI-Augmented Construction Management</p>

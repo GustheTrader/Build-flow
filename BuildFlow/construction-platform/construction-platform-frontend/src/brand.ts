@@ -1,16 +1,18 @@
+import logoUrl from './assets/sierra-outdoor-builders-logo.svg';
+
 /**
  * Who this Build-flow belongs to. Change these to brand it for another builder; colors live in src/index.css
  * (the --brand-* variables).
  */
 export const BRAND = {
-  name: 'Whitis Contracting',
-  short: 'Whitis Contracting',
+  name: 'Sierra Outdoor Builders',
+  short: 'Sierra Outdoor Builders',
   product: 'Build-flow',
-  tagline: 'Custom homes · Additions · Remodels',
-  region: 'Central Kentucky',
-  services: 'New construction, home additions and remodeling',
-  phone: '859-710-1352',
-  motto: 'Built by family, backed by generations.',
-  website: 'https://whitiscontractingllc.com/',
-  logoUrl: 'https://whitiscontractingllc.com/wp-content/uploads/2026/07/whitis-logo-black.png',
+  tagline: 'Project design · Stone · Outdoor building',
+  region: 'Tahoe · Reno · Washoe Valley',
+  services: 'Outdoor design, stonework and structures',
+  phone: '669-270-8213',
+  motto: 'Thoughtfully designed. Beautifully built.',
+  website: 'https://sierra-home-pros-tahoe.jeffgus.chatgpt.site/',
+  logoUrl,
 };
