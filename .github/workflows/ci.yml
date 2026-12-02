@@ -1,0 +1,85 @@
+name: ci
+
+# Type checks, builds and the backend's end-to-end scripts on Linux for every pull request and every push
+# to main. The job names are the required status checks; renaming a job means updating the ruleset too.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # A newer push to a pull request cancels the older run; every push to main runs to the end.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: BuildFlow/construction-platform/backend
+    services:
+      # A scratch Redis for the end-to-end scripts; they use databases 5 to 8 and wipe them.
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6390:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: BuildFlow/construction-platform/backend/package-lock.json
+      - name: npm ci
+        run: npm ci
+      - name: Type check
+        run: npx --no-install tsc --noEmit
+      - name: Build
+        run: npm run build
+      - name: End-to-end (auth, builder, field) against scratch servers
+        env:
+          REDIS_PORT: '6390'
+        run: scripts/e2e-ci.sh
+
+  frontend:
+    name: frontend
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: BuildFlow/construction-platform/construction-platform-frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+          cache-dependency-path: BuildFlow/construction-platform/construction-platform-frontend/pnpm-lock.yaml
+      # The package scripts run `pnpm install --prefer-offline` themselves; CI installs strictly from the
+      # lockfile once and calls the tools directly.
+      - name: pnpm install
+        run: pnpm install --frozen-lockfile
+      - name: Type check
+        run: pnpm exec tsc -b
+      - name: Lint (errors fail, warnings do not)
+        run: pnpm exec eslint .
+      - name: Build (office app)
+        run: pnpm exec vite build --outDir "$RUNNER_TEMP/dist"
+      - name: Build (crew field app)
+        run: pnpm exec vite build --config vite.field.config.ts --outDir "$RUNNER_TEMP/dist-field"
